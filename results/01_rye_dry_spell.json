@@ -1,0 +1,103 @@
+{
+ "paw": {
+  "Control": {
+   "h_fc_cm": 86.10185304073553,
+   "paw": 0.1324733680050077,
+   "ratio_to_control": 1.0
+  },
+  "1 % Aerosil 300": {
+   "h_fc_cm": 83.47775728187882,
+   "paw": 0.16000410593489914,
+   "ratio_to_control": 1.2078209254017813
+  },
+  "5 % Aerosil 300": {
+   "h_fc_cm": 90.41493609731116,
+   "paw": 0.26524945024368723,
+   "ratio_to_control": 2.002285095021215
+  }
+ },
+ "runs": {
+  "Control | flux": {
+   "deficit_days": 28.595030478895143,
+   "onset_day": 9.179717776416933,
+   "uptake_cm": 4.561987808441977,
+   "drainage_cm": 1.7018275041190811,
+   "balance_error_cm": -2.6234349261855527e-05
+  },
+  "Control | feddes": {
+   "deficit_days": 25.66864114423874,
+   "onset_day": 4.8297177764170245,
+   "uptake_cm": 5.732543542304468,
+   "drainage_cm": 2.6688739018197194,
+   "balance_error_cm": -3.6091379005398494e-06
+  },
+  "1 % Aerosil 300 | flux": {
+   "deficit_days": 11.348072157529124,
+   "onset_day": 26.04971777641836,
+   "uptake_cm": 11.460771136987487,
+   "drainage_cm": 1.0906036134269477,
+   "balance_error_cm": -6.250820208109076e-06
+  },
+  "1 % Aerosil 300 | feddes": {
+   "deficit_days": 20.055078035372745,
+   "onset_day": 7.679717776416964,
+   "uptake_cm": 7.977968785850822,
+   "drainage_cm": 1.9347699332311405,
+   "balance_error_cm": -5.905315454413085e-07
+  },
+  "5 % Aerosil 300 | flux": {
+   "deficit_days": 9.634711011343375e-15,
+   "onset_day": null,
+   "uptake_cm": 15.99999999999886,
+   "drainage_cm": 2.1642232519925844,
+   "balance_error_cm": -6.870686842574969e-06
+  },
+  "5 % Aerosil 300 | feddes": {
+   "deficit_days": 9.800099334173662,
+   "onset_day": 15.4297177764168,
+   "uptake_cm": 12.079960266330225,
+   "drainage_cm": 3.2242548010898515,
+   "balance_error_cm": -4.182436544653001e-06
+  },
+  "saved by 1 % Aerosil 300 | flux": 17.24695832136602,
+  "saved by 1 % Aerosil 300 | feddes": 5.613563108865996
+ },
+ "sensitivity": {
+  "root length density x 0.5": {
+   "flux": 16.891681704789498,
+   "feddes": 5.613563108865996
+  },
+  "root length density x 2": {
+   "flux": 17.359632066107633,
+   "feddes": 5.613563108865996
+  },
+  "root radius 0.1 mm": {
+   "flux": 17.224187124509875,
+   "feddes": 5.613563108865996
+  },
+  "root radius 0.3 mm": {
+   "flux": 17.275745575151767,
+   "feddes": 5.613563108865996
+  },
+  "Tp 0.3 cm/d": {
+   "flux": 22.298781528766074,
+   "feddes": 6.793734169828973
+  },
+  "Tp 0.5 cm/d": {
+   "flux": 13.894198038562276,
+   "feddes": 4.776309922147455
+  },
+  "start at -63 cm": {
+   "flux": 20.22700763477277,
+   "feddes": 7.262686239032806
+  },
+  "start at -200 cm": {
+   "flux": 17.530075817375256,
+   "feddes": 5.107709232659037
+  }
+ },
+ "checks": {
+  "time step / 4, flux: change in deficit (d)": 0.0022330175510720807,
+  "time step / 4, feddes: change in deficit (d)": 0.0020853239951037494
+ }
+}

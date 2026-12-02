@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "silica-rye-water: from one root to a rye crop, drought stress saved by amorphous silica"
+authors:
+  - family-names: "Intchi Roufai"
+    given-names: "Abdoul Latif"
+repository-code: "https://github.com/Lroufai/silica-rye-water"
+license: MIT
+date-released: 2026-12-02
