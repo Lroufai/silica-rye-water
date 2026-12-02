@@ -16,7 +16,8 @@ evaporation), roots L(z) = 3 exp(-z / 20 cm) cm/cm3 down to 80 cm, root radius 0
 
 Checks: the plant-available water of the published curves (field capacity of Assouline and Or, 2014; wilting
 at -15000 cm) is reproduced (+21 % and +99 % in the paper); water balance; time step halved.
-Output: results/01_rye_dry_spell.json, figures/01_rye_dry_spell.png. Run time: about 2 minutes.
+Output: results/01_rye_dry_spell.json, results/01_series.npz, figures/01_rye_dry_spell.png. Run time: about 2
+minutes (python 01_rye_dry_spell.py --figure-only redraws the figure in a few seconds).
 """
 import json
 from pathlib import Path
@@ -82,6 +83,8 @@ def main():
         fine = run(soils[a1], m, dt_max=0.0025, tol=0.001)
         res["checks"][f"time step / 4, {m}: change in deficit (d)"] = deficit_days(fine) - deficit_days(series[(a1, m)])
     (ROOT / "results").mkdir(exist_ok=True)
+    np.savez_compressed(ROOT / "results" / "01_series.npz", **{f"{k}|{m}|{x}": series[(k, m)][x] for (k, m) in series
+                                                               for x in ("t", "ta")})
     json.dump(res, open(ROOT / "results" / "01_rye_dry_spell.json", "w"), indent=1)
     figure(soils, series, res)
 
@@ -89,7 +92,7 @@ def main():
 def figure(soils, series, res):
     """Retention and conductivity curves as published, and the relative transpiration of rye."""
     plotstyle.apply()
-    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13.5, 4.2))
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(11.5, 4.3))
     psi = np.logspace(0, np.log10(H_WILT), 300)
     for k, s in soils.items():
         a1.plot(psi, s.theta_h(-psi), color=COLORS[k], label=k)
@@ -99,7 +102,7 @@ def figure(soils, series, res):
         ax_.set_xlabel("Suction |h| (cm)")
     a1.set_ylabel("Water content (cm³/cm³)")
     a1.set_title("Retention: silica holds more water,\nmostly at high suction", loc="left")
-    a1.legend(loc="upper right")
+    a1.legend(loc="lower left")
     a2.set_yscale("log")
     a2.set_ylim(1e-12, 1e3)
     a2.set_ylabel("Hydraulic conductivity (cm/d)")
@@ -109,10 +112,11 @@ def figure(soils, series, res):
             r = series[(k, m)]
             a3.plot(r["t"], r["ta"] / r["tp"], ls, color=COLORS[k], lw=2 if m == "flux" else 1.5)
     a3.plot([], [], "-", color=plotstyle.INK_2, label="conductivity-limited uptake")
-    a3.plot([], [], "--", color=plotstyle.INK_2, lw=1.5, label="Feddes (pressure head only)")
-    a3.legend(loc="lower left")
+    a3.plot([], [], "--", color=plotstyle.INK_2, lw=1.5, label="Feddes uptake")
+    a3.legend(loc="upper left", ncol=2, handlelength=1.8, columnspacing=1.0, borderaxespad=0.2)
     a3.text(39.5, 1.025, "5 %, conductivity-limited: no stress", ha="right", va="bottom", fontsize=9, color=plotstyle.INK_2)
-    a3.set_ylim(0, 1.1)
+    a3.set_ylim(0, 1.3)
+    a3.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     a3.set_xlim(0, 40)
     a3.set_xlabel("Days without rain")
     a3.set_ylabel("Actual / potential transpiration")
@@ -126,4 +130,14 @@ def figure(soils, series, res):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--figure-only" in sys.argv:            # redraw from results/ in a few seconds
+        res = json.load(open(ROOT / "results" / "01_rye_dry_spell.json"))
+        z = np.load(ROOT / "results" / "01_series.npz")
+        series = {}
+        for key in z.files:
+            k, m, x = key.split("|")
+            series.setdefault((k, m), {"tp": 0.4})[x] = z[key]
+        figure({k: PDI(**p) for k, p in PARAMS.items()}, series, res)
+    else:
+        main()
